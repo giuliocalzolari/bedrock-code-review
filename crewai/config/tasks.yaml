@@ -1,0 +1,71 @@
+analyze_repo_task:
+  description: >
+    Analyze the GitHub repository at {repo_url} and provide a comprehensive overview:
+    1. Repository structure and organization
+    2. Number and location of Python files
+    3. Overall codebase architecture
+    4. Key patterns and technologies used
+    Provide a detailed report that will help the code reviewer understand the codebase.
+  expected_output: >
+    A comprehensive analysis report of the repository structure and Python files organization
+  agent: code_analyst
+
+
+review_code_task:
+  description: >
+    Thoroughly review all Python files in {repo_url} repository and identify:
+    1. Code quality issues (PEP 8 violations, poor naming, etc.)
+    2. Potential bugs and logical errors
+    3. Performance bottlenecks
+    4. Security vulnerabilities
+    5. Code duplication
+    6. Missing error handling
+    7. Inefficient algorithms or data structures
+    8. Documentation gaps
+    Provide specific, actionable feedback for each file.
+  expected_output: >
+    Detailed code review report with specific issues found in each Python file
+  context:
+  - analyze_repo_task
+  agent: code_reviewer
+
+
+
+improve_code_task:
+  description: >
+    Based on the code review feedback for {repo_url}, write improved versions of the Python files:
+    1. Fix all identified issues and bugs
+    2. Optimize performance where possible
+    3. Improve code readability and maintainability
+    4. Add proper error handling
+    5. Ensure PEP 8 compliance
+    6. Add missing documentation and type hints
+    7. Remove code duplication
+    8. Preserve all existing functionality
+    Provide the complete improved code for each file that needs changes.
+  expected_output: >
+    Complete improved code for each Python file that requires changes
+  context:
+  - analyze_repo_task
+  - review_code_task
+  agent: python_developer
+
+
+create_pr_task:
+  description: >
+    Create a professional Pull Request for {repo_url}:
+    1. Create a descriptive PR title
+    2. Write a comprehensive PR description explaining all changes
+    3. Organize changes into logical commits
+    4. Highlight key improvements and benefits
+    5. Include before/after examples if helpful
+    6. Create the PR against the main branch of the repository
+
+    Ensure the PR is well-documented and easy for the repository maintainers to review.
+  expected_output: >
+    A successfully created GitHub Pull Request with all code improvements and pull request url
+  context:
+  - analyze_repo_task
+  - review_code_task
+  - improve_code_task
+  agent: github_pr_specialist

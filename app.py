@@ -159,13 +159,14 @@ def main():
     parser.add_argument(
         "-b",
         "--branch",
-        default="main",
+        default=os.getenv('BRANCH', 'main'),
         help="Branch name to fetch the repository from (default: main)",
     )
     parser.add_argument(
         "-r",
         "--repository",
         required=True,
+        default=os.getenv('REPO'),
         help="GitHub repository link (e.g.,)"
     )
     args = parser.parse_args()
