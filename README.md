@@ -14,6 +14,7 @@ A Python tool that uses AWS Bedrock AI models to perform automated code reviews 
 Configure your environment variables and run:
 
 ```
+export AWS_BEARER_TOKEN_BEDROCK=bedrock-api-key-xxxxxx
 export MODEL_ID="arn:aws:bedrock:eu-west-1:00000000000000:inference-profile/eu.anthropic.claude-sonnet-4-5-20250929-v1:0"
 export GITHUB_TOKEN="YOUR_GITHUB_PAT"
 uv sync
